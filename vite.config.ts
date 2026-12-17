@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from /calcuportfolio/, not the domain root.
+    // Keep the regular root base for local development and Arena previews.
+    base: process.env.GITHUB_PAGES === 'true' ? '/calcuportfolio/' : '/',
     plugins: [
       react(),
       tailwindcss(),
