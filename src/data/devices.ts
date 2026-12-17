@@ -69,7 +69,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#3B5240',
     year: '2021',
     formFactor: 'iphone-notch',
-    backImage: '/src/assets/images/device_back_iphone13_1797449519754.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_iphone13_1797449519754.jpg`,
     backAspectRatio: '3/4',
     tagline: 'A clean, modern and responsive calculator app built with precision and simplicity.',
     description:
@@ -118,7 +118,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#C5B097',
     year: '2024',
     formFactor: 'iphone-island',
-    backImage: '/src/assets/images/device_back_iphone16pro_1797449519877.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_iphone16pro_1797449519877.jpg`,
     backAspectRatio: '3/4',
     tagline: 'Precision Grade 5 titanium engineering with iOS 18 scientific and history support.',
     description:
@@ -167,7 +167,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#8C8984',
     year: '2024',
     formFactor: 'galaxy-ultra',
-    backImage: '/src/assets/images/device_back_s24ultra_1797449519805.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_s24ultra_1797449519805.jpg`,
     backAspectRatio: '3/4',
     tagline: 'Architectural flat-edge One UI calculator with crisp green accent and live expression.',
     description:
@@ -216,7 +216,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#EAE5DA',
     year: '2024',
     formFactor: 'pixel-visor',
-    backImage: '/src/assets/images/device_back_pixel9pro_1797449517962.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_pixel9pro_1797449517962.jpg`,
     backAspectRatio: '3/4',
     tagline: 'Material You tonal keypad geometry paired with the signature sculpted camera visor.',
     description:
@@ -265,7 +265,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#2A2B2E',
     year: '2024',
     formFactor: 'ipad-pro',
-    backImage: '/src/assets/images/device_back_ipadpro_1797449518974.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_ipadpro_1797449518974.jpg`,
     backAspectRatio: '3/4',
     tagline: 'Ultra-thin 5.1mm anodized workstation calculator with integrated live calculation tape.',
     description:
@@ -314,7 +314,7 @@ export const DEVICES: DeviceModel[] = [
     finishHex: '#252629',
     year: '2024',
     formFactor: 'macbook-pro',
-    backImage: '/src/assets/images/device_back_macbookpro_1797449521740.jpg',
+    backImage: `${import.meta.env.BASE_URL}src/assets/images/device_back_macbookpro_1797449521740.jpg`,
     backAspectRatio: '4/3',
     tagline: 'Desktop macOS Calculator window inside a precision Space Black aluminum shell.',
     description:
