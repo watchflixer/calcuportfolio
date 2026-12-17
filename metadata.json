@@ -1,0 +1,6 @@
+{
+  "name": "CalcStudio — Multi-Device Calculator Portfolio",
+  "description": "A clean, professional portfolio showcasing interactive calculators across iconic smartphones, tablets, and laptops paired with authentic back-of-device hardware views.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
