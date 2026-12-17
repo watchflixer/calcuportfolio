@@ -267,7 +267,7 @@ export function evaluateEquals(state: CalculatorState): CalculatorState {
       lastOperator: state.pendingOperator,
       lastOperand: currentValue,
       expressionPreview: `${expr} =`,
-      history: [entry, ...state.history].slice(0, 20),
+      history: [entry, ...state.history].slice(0, 50),
     };
   }
 
@@ -299,7 +299,7 @@ export function evaluateEquals(state: CalculatorState): CalculatorState {
       displayValue: formatted,
       waitingForOperand: true,
       expressionPreview: `${expr} =`,
-      history: [entry, ...state.history].slice(0, 20),
+      history: [entry, ...state.history].slice(0, 50),
     };
   }
 
@@ -386,11 +386,23 @@ export function applyUnary(state: CalculatorState, op: UnaryOperator): Calculato
   }
 
   const formatted = formatCalculatorNumber(nextValue);
+  const nextHistory = label
+    ? [
+        {
+          id: `${Date.now()}-${state.history.length}-u`,
+          expression: label,
+          result: formatDisplayWithSeparators(formatted),
+        },
+        ...state.history,
+      ].slice(0, 50)
+    : state.history;
+
   return {
     ...state,
     displayValue: formatted,
     expressionPreview: label || state.expressionPreview,
     waitingForOperand: op !== 'negate',
+    history: nextHistory,
   };
 }
 

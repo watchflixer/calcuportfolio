@@ -1,5 +1,5 @@
 import React from 'react';
-import { Delete, History, RotateCcw, Sigma, Wifi } from 'lucide-react';
+import { Delete, History, RotateCcw, Sigma, Wifi, X } from 'lucide-react';
 import { DeviceModel } from '../../data/devices';
 import { formatDisplayWithSeparators } from '../../utils/calculatorEngine';
 import { CalculatorHandlers } from './PhoneCalculatorFrame';
@@ -84,9 +84,11 @@ export const MacBookCalculatorFrame: React.FC<MacBookCalculatorFrameProps> = ({
             <div className="flex-1 px-1 py-[1px] sm:px-3 sm:py-2 flex items-center justify-center">
               {/* Floating macOS Calculator App Window */}
               <div
-                className={`${
-                  scientificOpen && !compact
-                    ? 'w-[180px] sm:w-[348px]'
+                className={`relative ${
+                  scientificOpen
+                    ? compact
+                      ? 'w-[266px]'
+                      : 'w-[180px] sm:w-[348px]'
                     : compact
                       ? 'w-[186px]'
                       : 'w-[114px] sm:w-[214px]'
@@ -156,45 +158,64 @@ export const MacBookCalculatorFrame: React.FC<MacBookCalculatorFrameProps> = ({
                   >
                     {formattedDisplay}
                   </div>
+                </div>
 
-                  {/* macOS Popover History */}
-                  {historyOpen && (
-                    <div className="absolute inset-x-1.5 top-1 z-20 rounded-md border border-white/15 bg-[#232429] p-2 shadow-xl max-h-[125px] overflow-y-auto text-left">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[9px] font-semibold text-white">History</span>
+                {/* macOS Full-Window History Sheet */}
+                {historyOpen && (
+                  <div
+                    data-testid="calc-history-sheet"
+                    className="absolute inset-x-0 top-[14px] sm:top-[22px] bottom-0 z-30 bg-[#1C1D22]/98 backdrop-blur-md p-1.5 sm:p-2.5 flex flex-col text-left"
+                  >
+                    <div className="flex items-center justify-between pb-1 mb-1 sm:pb-1.5 sm:mb-1.5 border-b border-white/10 shrink-0">
+                      <span className="text-[7px] sm:text-[10px] font-semibold text-white">History</span>
+                      <div className="flex items-center gap-1.5">
                         {calc.history.length > 0 && (
                           <button
                             type="button"
                             onClick={onClearHistory}
-                            className="text-[9px] text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                            className="text-[6.5px] sm:text-[9px] text-amber-400 hover:text-amber-300 flex items-center gap-0.5 cursor-pointer"
                           >
-                            <RotateCcw className="w-2.5 h-2.5" />
+                            <RotateCcw className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
                             Clear
                           </button>
                         )}
+                        <button
+                          type="button"
+                          aria-label="Close history"
+                          onClick={onToggleHistory}
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white/10 text-neutral-300 hover:bg-white/20 hover:text-white flex items-center justify-center cursor-pointer"
+                        >
+                          <X className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
+                        </button>
                       </div>
-                      {calc.history.length === 0 ? (
-                        <p className="text-[9px] text-neutral-400 py-1.5 text-center">No entries yet.</p>
-                      ) : (
-                        <ul className="space-y-1">
-                          {calc.history.map((item) => (
-                            <li
-                              key={item.id}
-                              className="pb-1 border-b border-white/10 last:border-b-0 flex items-baseline justify-between gap-2"
-                            >
-                              <span className="text-[9px] text-neutral-400 truncate">{item.expression}</span>
-                              <span className="text-[10px] font-semibold text-white tabular-nums shrink-0">{item.result}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </div>
-                  )}
-                </div>
+                    {calc.history.length === 0 ? (
+                      <p className="text-[7px] sm:text-[10px] text-neutral-400 text-center my-auto">
+                        No calculations yet.
+                      </p>
+                    ) : (
+                      <ul className="flex-1 min-h-0 overflow-y-auto space-y-1 sm:space-y-1.5 pr-0.5">
+                        {calc.history.map((item) => (
+                          <li
+                            key={item.id}
+                            className="pb-1 border-b border-white/10 last:border-b-0 flex flex-col items-end text-right"
+                          >
+                            <span className="text-[6.5px] sm:text-[9px] text-neutral-400 font-mono break-all leading-tight">
+                              {item.expression}
+                            </span>
+                            <span className="text-[7.5px] sm:text-[11px] font-semibold text-white tabular-nums break-all leading-tight">
+                              = {item.result}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
 
                 {/* Keypad (side-by-side scientific wing in Scientific mode) */}
-                <div className={`p-[3px] sm:p-1.5 bg-[#232429] grid gap-[2px] sm:gap-1 ${scientificOpen && !compact ? 'grid-cols-7' : 'grid-cols-4'}`}>
-                  {scientificOpen && !compact && (
+                <div className={`p-[3px] sm:p-1.5 bg-[#232429] grid gap-[2px] sm:gap-1 ${scientificOpen ? 'grid-cols-7' : 'grid-cols-4'}`}>
+                  {scientificOpen && (
                     <div className="col-span-3 grid grid-cols-3 gap-[2px] sm:gap-1">
                       <button type="button" aria-label="Toggle angle unit" onClick={onToggleAngle} className={`${keyHeight} rounded-[2px] sm:rounded bg-[#34353B] hover:bg-[#43444C] text-[5.5px] sm:text-[9px] font-mono text-amber-400 cursor-pointer`}>{calc.angleUnit}</button>
                       <button type="button" aria-label="Square" onClick={() => onUnary('sq')} className={`${keyHeight} rounded-[2px] sm:rounded bg-[#34353B] hover:bg-[#43444C] text-[5.5px] sm:text-[9px] text-white cursor-pointer`}>x²</button>

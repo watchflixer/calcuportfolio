@@ -1,5 +1,5 @@
 import React from 'react';
-import { Delete, History, RotateCcw, Sigma, Wifi } from 'lucide-react';
+import { Delete, History, RotateCcw, Sigma, Wifi, X } from 'lucide-react';
 import { DeviceModel } from '../../data/devices';
 import { formatDisplayWithSeparators } from '../../utils/calculatorEngine';
 import { CalculatorHandlers } from './PhoneCalculatorFrame';
@@ -18,7 +18,9 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
   const {
     calc,
     scientificOpen,
+    historyOpen,
     onToggleScientific,
+    onToggleHistory,
     onClearHistory,
     onDigit,
     onDecimal,
@@ -32,8 +34,13 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
   } = handlers;
 
   const formattedDisplay = formatDisplayWithSeparators(calc.displayValue);
-  const displayFontSize =
-    formattedDisplay.length > 10
+  const displayFontSize = scientificOpen
+    ? formattedDisplay.length > 10
+      ? 'text-[11px] sm:text-[18px]'
+      : formattedDisplay.length > 7
+        ? 'text-[12.5px] sm:text-[22px]'
+        : 'text-[15px] sm:text-[28px]'
+    : formattedDisplay.length > 10
       ? 'text-[12px] sm:text-[21px]'
       : formattedDisplay.length > 7
         ? 'text-[14px] sm:text-[26px]'
@@ -41,9 +48,11 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
 
   const clearLabel = calc.displayValue !== '0' && !calc.error ? 'C' : 'AC';
   const btnHeight = compact
-    ? 'h-8'
+    ? scientificOpen
+      ? 'h-[26px]'
+      : 'h-8'
     : scientificOpen
-      ? 'h-[17px] sm:h-[33px]'
+      ? 'h-[16px] sm:h-[32px]'
       : 'h-[21px] sm:h-[40px]';
 
   return (
@@ -62,7 +71,7 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
         />
 
         {/* iPadOS 18 Dual-Pane Tablet Screen */}
-        <div className="bg-[#0D0D10] rounded-[9px] sm:rounded-[14px] overflow-hidden flex flex-col">
+        <div className="bg-[#0D0D10] rounded-[9px] sm:rounded-[14px] overflow-hidden flex flex-col relative">
           {/* iPadOS Status Bar */}
           <div className="px-2 sm:px-4 py-0.5 sm:py-1.5 flex items-center justify-between text-[7px] sm:text-[10px] font-medium text-neutral-300 border-b border-white/5 shrink-0">
             <span className="tabular-nums">9:41 AM</span>
@@ -76,7 +85,7 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
           {/* Dual-Pane Split Workspace: History Tape Left + Keypad Right */}
           <div
             className={`grid ${
-              compact ? 'grid-cols-1' : 'grid-cols-12 h-[186px] sm:h-[346px]'
+              compact ? 'grid-cols-1 h-[312px]' : 'grid-cols-12 h-[186px] sm:h-[346px]'
             } overflow-hidden`}
           >
             {/* Left Tape / Scientific Sidebar on Tablet */}
@@ -105,13 +114,13 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
                       Calculations appear here in real time.
                     </p>
                   ) : (
-                    <ul className="space-y-2 flex-1 min-h-0 overflow-y-auto pr-1">
+                    <ul className="space-y-1.5 sm:space-y-2 flex-1 min-h-0 overflow-y-auto pr-0.5">
                       {calc.history.map((item) => (
-                        <li key={item.id} className="text-right border-b border-white/5 pb-1.5 last:border-b-0 min-w-0">
-                          <div className="text-[10px] text-neutral-400 font-mono truncate">
+                        <li key={item.id} className="text-right border-b border-white/5 pb-1 sm:pb-1.5 last:border-b-0 min-w-0">
+                          <div className="text-[7px] sm:text-[10px] text-neutral-400 font-mono break-all leading-tight">
                             {item.expression}
                           </div>
-                          <div className="text-xs font-semibold text-white tabular-nums truncate">
+                          <div className="text-[8.5px] sm:text-xs font-semibold text-white tabular-nums break-all leading-tight mt-0.5">
                             = {item.result}
                           </div>
                         </li>
@@ -158,22 +167,40 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
             )}
 
             {/* Right Pane: iPadOS Display + Keypad */}
-            <div className={`${compact ? '' : 'col-span-7 min-w-0 h-full overflow-hidden'} p-1.5 sm:p-3 flex flex-col justify-between`}>
+            <div className={`${compact ? 'h-full' : 'col-span-7 min-w-0 h-full'} overflow-hidden p-1.5 sm:p-3 flex flex-col justify-between`}>
               <div className="flex items-center justify-between shrink-0">
-                <button
-                  type="button"
-                  aria-label="Toggle scientific functions"
-                  aria-expanded={scientificOpen}
-                  onClick={onToggleScientific}
-                  className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md text-[7px] sm:text-[10px] font-medium flex items-center gap-0.5 sm:gap-1 cursor-pointer transition-colors ${
-                    scientificOpen
-                      ? 'bg-amber-500 text-white'
-                      : 'bg-[#1D1D22] text-neutral-300 hover:bg-[#2A2A31]'
-                  }`}
-                >
-                  <Sigma className="w-2 h-2 sm:w-3 sm:h-3" />
-                  <span>Sci</span>
-                </button>
+                <div className="flex items-center gap-1">
+                  {compact && (
+                    <button
+                      type="button"
+                      aria-label="Toggle calculation history"
+                      aria-expanded={historyOpen}
+                      onClick={onToggleHistory}
+                      className={`px-2 py-1 rounded-md text-[10px] font-medium flex items-center gap-1 cursor-pointer transition-colors ${
+                        historyOpen
+                          ? 'bg-amber-500 text-white'
+                          : 'bg-[#1D1D22] text-neutral-300 hover:bg-[#2A2A31]'
+                      }`}
+                    >
+                      <History className="w-3 h-3" />
+                      <span>History</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Toggle scientific functions"
+                    aria-expanded={scientificOpen}
+                    onClick={onToggleScientific}
+                    className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md text-[7px] sm:text-[10px] font-medium flex items-center gap-0.5 sm:gap-1 cursor-pointer transition-colors ${
+                      scientificOpen
+                        ? 'bg-amber-500 text-white'
+                        : 'bg-[#1D1D22] text-neutral-300 hover:bg-[#2A2A31]'
+                    }`}
+                  >
+                    <Sigma className="w-2 h-2 sm:w-3 sm:h-3" />
+                    <span>Sci</span>
+                  </button>
+                </div>
                 <button
                   type="button"
                   aria-label="Backspace"
@@ -184,7 +211,11 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
                 </button>
               </div>
 
-              <div className="h-[30px] sm:h-[64px] shrink-0 flex flex-col justify-end text-right py-0.5 sm:py-1 min-w-0 overflow-hidden">
+              <div className={`${
+                compact
+                  ? scientificOpen ? 'flex-1 min-h-0' : 'h-[62px]'
+                  : 'flex-1 min-h-0'
+              } flex flex-col justify-end text-right py-0.5 sm:py-1 min-w-0 overflow-hidden`}>
                 <div
                   data-testid="calc-expression"
                   className="text-[7px] sm:text-[11px] font-mono text-neutral-400 tabular-nums min-h-[9px] sm:min-h-[16px] truncate"
@@ -201,7 +232,7 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
               </div>
 
               {scientificOpen && (
-                <div className="grid grid-cols-4 gap-0.5 sm:gap-1 pb-0.5 sm:pb-1.5">
+                <div className={`grid grid-cols-4 gap-0.5 sm:gap-1 shrink-0 ${compact ? 'pb-1.5' : 'pb-0.5 sm:pb-1'}`}>
                   {[
                     { label: 'ln', aria: 'Natural logarithm', fn: () => onUnary('ln') },
                     { label: 'log', aria: 'Base 10 logarithm', fn: () => onUnary('log') },
@@ -213,7 +244,7 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
                       type="button"
                       aria-label={b.aria}
                       onClick={b.fn}
-                      className="h-4 sm:h-7 rounded sm:rounded-lg bg-[#1D1D22] hover:bg-[#2C2C34] text-[7px] sm:text-[10px] text-neutral-200 cursor-pointer"
+                      className={`${compact ? 'h-6 text-[10px]' : 'h-3.5 sm:h-6 text-[7px] sm:text-[10px]'} rounded sm:rounded-lg bg-[#1D1D22] hover:bg-[#2C2C34] text-neutral-200 cursor-pointer`}
                     >
                       {b.label}
                     </button>
@@ -221,7 +252,7 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
                 </div>
               )}
 
-              <div className="grid grid-cols-4 gap-1 sm:gap-1.5">
+              <div className="grid grid-cols-4 gap-1 sm:gap-1.5 shrink-0">
                 <button
                   type="button"
                   aria-label={clearLabel === 'AC' ? 'All Clear' : 'Clear Entry'}
@@ -358,6 +389,58 @@ export const IPadCalculatorFrame: React.FC<IPadCalculatorFrameProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Compact Modal Full-Pane History Sheet */}
+          {compact && historyOpen && (
+            <div
+              data-testid="calc-history-sheet"
+              className="absolute inset-x-0 top-[26px] bottom-0 z-30 bg-[#141418]/98 backdrop-blur-md p-3 flex flex-col text-left"
+            >
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10 shrink-0">
+                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                  <History className="w-3.5 h-3.5 text-amber-500" />
+                  History Tape
+                </span>
+                <div className="flex items-center gap-2">
+                  {calc.history.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={onClearHistory}
+                      className="text-[11px] text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      Clear
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Close history"
+                    onClick={onToggleHistory}
+                    className="w-6 h-6 rounded-full bg-white/10 text-neutral-300 hover:bg-white/20 hover:text-white flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {calc.history.length === 0 ? (
+                <p className="text-xs text-neutral-400 text-center my-auto">No calculations yet.</p>
+              ) : (
+                <ul className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1">
+                  {calc.history.map((item) => (
+                    <li key={item.id} className="text-right border-b border-white/10 pb-2 last:border-b-0">
+                      <div className="text-[11px] text-neutral-400 font-mono break-all">
+                        {item.expression}
+                      </div>
+                      <div className="text-sm font-semibold text-white tabular-nums break-all">
+                        = {item.result}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           {/* Bottom iPad Home Indicator */}
           <div className="py-1 sm:py-1.5 flex justify-center bg-[#0D0D10]">

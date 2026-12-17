@@ -83,7 +83,15 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 className={
                   device.category === 'laptop'
                     ? 'max-h-[190px] w-auto object-contain'
-                    : 'max-h-[260px] sm:max-h-[320px] w-auto object-contain'
+                    : device.id === 'pixel-9-pro'
+                      ? 'h-[300px] sm:h-auto sm:max-h-[320px] w-auto object-contain'
+                      : device.id === 'iphone-16-pro'
+                        ? 'h-[278px] sm:h-auto sm:max-h-[320px] w-auto object-contain'
+                        : device.id === 'galaxy-s24-ultra'
+                          ? 'h-[266px] sm:h-auto sm:max-h-[320px] w-auto object-contain'
+                          : device.category === 'smartphone'
+                            ? 'h-[265px] sm:h-auto sm:max-h-[320px] w-auto object-contain'
+                            : 'max-h-[260px] sm:max-h-[320px] w-auto object-contain'
                 }
               />
               <span className="mt-3 text-xs text-neutral-500">
@@ -96,7 +104,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 className={
                   device.category === 'laptop' || device.category === 'tablet'
                     ? 'scale-[0.82] sm:scale-100 origin-center -my-4 sm:my-0'
-                    : ''
+                    : 'scale-[0.61] sm:scale-100 origin-center -my-[74px] sm:my-0'
                 }
               >
                 <DeviceCalculatorFrame

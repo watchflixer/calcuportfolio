@@ -1,5 +1,5 @@
 import React from 'react';
-import { Delete, History, RotateCcw, Sigma } from 'lucide-react';
+import { Delete, History, RotateCcw, Sigma, X } from 'lucide-react';
 import { DeviceModel } from '../../data/devices';
 import {
   BinaryOperator,
@@ -56,8 +56,13 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
   } = handlers;
 
   const formattedDisplay = formatDisplayWithSeparators(calc.displayValue);
-  const displayFontSize =
-    formattedDisplay.length > 9
+  const displayFontSize = scientificOpen
+    ? formattedDisplay.length > 9
+      ? 'text-[14px] sm:text-[18px]'
+      : formattedDisplay.length > 6
+        ? 'text-[18px] sm:text-[22px]'
+        : 'text-[22px] sm:text-[28px]'
+    : formattedDisplay.length > 9
       ? 'text-[17px] sm:text-[20px]'
       : formattedDisplay.length > 6
         ? 'text-[21px] sm:text-[26px]'
@@ -94,8 +99,20 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
         ? 'bg-[#000000] rounded-[23px] sm:rounded-[30px]'
         : 'bg-[#000000] rounded-[23px] sm:rounded-[30px]';
 
-  const frameWidth = compact ? 'w-[204px]' : 'w-[164px] sm:w-[218px]';
-  const btnHeight = compact ? 'h-9' : scientificOpen ? 'h-[26px] sm:h-[34px]' : 'h-[31px] sm:h-[41px]';
+  const frameWidth = compact
+    ? isGalaxy || isPixel
+      ? 'w-[180px] sm:w-[204px]'
+      : 'w-[190px] sm:w-[204px]'
+    : 'w-[164px] sm:w-[218px]';
+  const screenHeight = compact ? 'h-[368px]' : 'h-[308px] sm:h-[396px]';
+  const btnHeight = compact
+    ? scientificOpen
+      ? 'h-[30px]'
+      : 'h-9'
+    : scientificOpen
+      ? 'h-[24px] sm:h-[33px]'
+      : 'h-[31px] sm:h-[41px]';
+  const sciBtnHeight = compact ? 'h-[23px]' : 'h-[18px] sm:h-[25px]';
 
   const digitBtnClass = isGalaxy
     ? 'bg-white hover:bg-neutral-100 active:bg-neutral-200 text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] rounded-full'
@@ -160,7 +177,7 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
 
       <div data-testid={`device-calculator-${device.id}`} className={chassisOuter}>
         <div className={bezelInner}>
-          <div className={`${screenSurface} overflow-hidden relative flex flex-col`}>
+          <div className={`${screenSurface} ${screenHeight} overflow-hidden relative flex flex-col justify-between`}>
             {/* Native Top Bezel / Status Bar */}
             {device.formFactor === 'iphone-notch' && (
               <div className="px-4 pt-2 pb-0.5 flex items-center justify-between text-[10px] font-semibold text-white">
@@ -221,22 +238,20 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
 
             {/* Native-style Display Region */}
             <div
-              className={`relative px-2.5 sm:px-3.5 pt-1 sm:pt-1.5 pb-1.5 sm:pb-2 flex flex-col justify-between min-w-0 overflow-hidden ${
+              className={`relative px-2.5 sm:px-3.5 pt-1 sm:pt-1.5 pb-1 sm:pb-1.5 flex-1 min-h-0 flex flex-col justify-between overflow-hidden ${
                 isPixel
-                  ? `bg-[#EBE6DC] rounded-b-[16px] sm:rounded-b-[20px] mx-1 mt-0.5 ${scientificOpen ? 'min-h-[68px] sm:min-h-[82px]' : 'min-h-[90px] sm:min-h-[118px]'}`
-                  : isGalaxy
-                    ? scientificOpen ? 'min-h-[66px] sm:min-h-[80px]' : 'min-h-[86px] sm:min-h-[114px]'
-                    : scientificOpen ? 'min-h-[66px] sm:min-h-[80px]' : 'min-h-[88px] sm:min-h-[116px]'
+                  ? 'bg-[#EBE6DC] rounded-b-[16px] sm:rounded-b-[20px] mx-1 mt-0.5'
+                  : ''
               }`}
             >
               {/* Subtle icon-only OS toolbar */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between shrink-0">
                 <button
                   type="button"
                   aria-label="Toggle calculation history"
                   aria-expanded={historyOpen}
                   onClick={onToggleHistory}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`${scientificOpen ? 'w-5 h-5 sm:w-7 sm:h-7' : 'w-7 h-7'} rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                     historyOpen
                       ? 'bg-amber-500 text-white'
                       : isLightOS
@@ -244,7 +259,7 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                         : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <History className="w-3.5 h-3.5" />
+                  <History className={scientificOpen ? 'w-3 h-3 sm:w-3.5 sm:h-3.5' : 'w-3.5 h-3.5'} />
                 </button>
 
                 <div className="flex items-center gap-1">
@@ -253,7 +268,7 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                     aria-label="Toggle scientific functions"
                     aria-expanded={scientificOpen}
                     onClick={onToggleScientific}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`${scientificOpen ? 'w-5 h-5 sm:w-7 sm:h-7' : 'w-7 h-7'} rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       scientificOpen
                         ? 'bg-amber-500 text-white'
                         : isLightOS
@@ -261,13 +276,13 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                           : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <Sigma className="w-3.5 h-3.5" />
+                    <Sigma className={scientificOpen ? 'w-3 h-3 sm:w-3.5 sm:h-3.5' : 'w-3.5 h-3.5'} />
                   </button>
                   <button
                     type="button"
                     aria-label="Backspace"
                     onClick={onBackspace}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`${scientificOpen ? 'w-5 h-5 sm:w-7 sm:h-7' : 'w-7 h-7'} rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       isGalaxy
                         ? 'text-emerald-700 hover:bg-emerald-500/10'
                         : isLightOS
@@ -275,16 +290,18 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                           : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <Delete className="w-3.5 h-3.5" />
+                    <Delete className={scientificOpen ? 'w-3 h-3 sm:w-3.5 sm:h-3.5' : 'w-3.5 h-3.5'} />
                   </button>
                 </div>
               </div>
 
               {/* Expression & Main Display */}
-              <div className="text-right mt-2 min-w-0">
+              <div className={`text-right min-w-0 ${scientificOpen ? 'mt-0.5 sm:mt-1' : 'mt-2'}`}>
                 <div
                   data-testid="calc-expression"
-                  className={`text-[11px] font-mono tabular-nums min-h-[15px] truncate ${
+                  className={`text-[10px] sm:text-[11px] font-mono tabular-nums truncate ${
+                    scientificOpen ? 'min-h-[12px] sm:min-h-[15px]' : 'min-h-[15px]'
+                  } ${
                     isLightOS ? 'text-neutral-500' : 'text-neutral-400'
                   }`}
                 >
@@ -293,7 +310,9 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                 <div
                   data-testid="calc-display"
                   aria-live="polite"
-                  className={`${displayFontSize} font-light tracking-tight tabular-nums leading-none truncate mt-1 ${
+                  className={`${displayFontSize} font-light tracking-tight tabular-nums leading-none truncate ${
+                    scientificOpen ? 'mt-0.5' : 'mt-1'
+                  } ${
                     isLightOS ? 'text-neutral-900' : 'text-white'
                   }`}
                 >
@@ -301,65 +320,92 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                 </div>
               </div>
 
-              {isPixel && (
-                <div className="flex justify-center pt-1.5">
+              {isPixel && !scientificOpen && (
+                <div className="flex justify-center pt-1">
                   <span className="w-7 h-1 rounded-full bg-neutral-400/50" />
-                </div>
-              )}
-
-              {/* History Overlay */}
-              {historyOpen && (
-                <div
-                  className={`absolute inset-x-1 top-9 z-20 rounded-2xl border p-3 shadow-xl max-h-[230px] overflow-y-auto text-left ${
-                    isLightOS
-                      ? 'bg-white/95 text-neutral-900 border-neutral-200'
-                      : 'bg-neutral-900/95 text-white border-neutral-800'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold">History</span>
-                    {calc.history.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={onClearHistory}
-                        className="text-[11px] text-amber-500 hover:text-amber-400 flex items-center gap-1 cursor-pointer"
-                      >
-                        <RotateCcw className="w-3 h-3" />
-                        Clear
-                      </button>
-                    )}
-                  </div>
-                  {calc.history.length === 0 ? (
-                    <p className="text-xs opacity-60 py-3 text-center">No calculations yet.</p>
-                  ) : (
-                    <ul className="space-y-1.5">
-                      {calc.history.map((item) => (
-                        <li
-                          key={item.id}
-                          className={`pb-1.5 border-b last:border-b-0 flex items-baseline justify-between gap-2 ${
-                            isLightOS ? 'border-neutral-200' : 'border-neutral-800'
-                          }`}
-                        >
-                          <span className="text-[11px] opacity-70 truncate">{item.expression}</span>
-                          <span className="text-xs font-semibold tabular-nums shrink-0">{item.result}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               )}
             </div>
 
-            {isGalaxy && <div className="mx-4 mb-2 border-t border-neutral-200" />}
+            {/* Full-Screen Native History Sheet covering keypad & display like a real device */}
+            {historyOpen && (
+              <div
+                data-testid="calc-history-sheet"
+                className={`absolute inset-x-0 top-[24px] sm:top-[28px] bottom-0 z-30 flex flex-col px-2.5 sm:px-3.5 pt-2 pb-2.5 text-left backdrop-blur-md ${
+                  isPixel
+                    ? 'bg-[#F6F4EE]/98 text-[#1F1F1F]'
+                    : isGalaxy
+                      ? 'bg-[#F7F8FA]/98 text-neutral-900'
+                      : 'bg-[#0C0C0E]/98 text-white'
+                }`}
+              >
+                <div className={`flex items-center justify-between pb-2 mb-2 border-b shrink-0 ${
+                  isLightOS ? 'border-neutral-300/80' : 'border-white/10'
+                }`}>
+                  <span className="text-[11px] sm:text-xs font-semibold">History</span>
+                  <div className="flex items-center gap-2">
+                    {calc.history.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={onClearHistory}
+                        className="text-[10px] sm:text-[11px] font-medium text-amber-500 hover:text-amber-400 flex items-center gap-1 cursor-pointer"
+                      >
+                        <RotateCcw className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                        Clear
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      aria-label="Close history"
+                      onClick={onToggleHistory}
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
+                        isLightOS
+                          ? 'bg-neutral-200/80 text-neutral-700 hover:bg-neutral-300'
+                          : 'bg-white/10 text-neutral-300 hover:bg-white/20 hover:text-white'
+                      }`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+
+                {calc.history.length === 0 ? (
+                  <div className="flex-1 flex flex-col items-center justify-center text-center px-2">
+                    <History className="w-5 h-5 opacity-30 mb-1.5" />
+                    <p className="text-[11px] sm:text-xs opacity-60">No calculations yet.</p>
+                  </div>
+                ) : (
+                  <ul className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5">
+                    {calc.history.map((item) => (
+                      <li
+                        key={item.id}
+                        className={`pb-2 border-b last:border-b-0 flex flex-col items-end text-right ${
+                          isLightOS ? 'border-neutral-200/80' : 'border-white/10'
+                        }`}
+                      >
+                        <span className="text-[10px] sm:text-[11px] opacity-65 font-mono break-all leading-snug">
+                          {item.expression}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold tabular-nums mt-0.5 break-all leading-tight">
+                          = {item.result}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {isGalaxy && <div className="mx-4 mb-1 border-t border-neutral-200 shrink-0" />}
 
             {/* Scientific Quick Strip */}
             {scientificOpen && (
-              <div className="px-3 pb-2 grid grid-cols-5 gap-1.5">
+              <div className="px-2 sm:px-2.5 pb-1 grid grid-cols-5 gap-1 shrink-0">
                 <button
                   type="button"
                   aria-label="Toggle angle unit"
                   onClick={onToggleAngle}
-                  className={`h-7 rounded-lg text-[10px] font-mono font-medium cursor-pointer ${
+                  className={`${sciBtnHeight} rounded-md text-[8.5px] sm:text-[10px] font-mono font-medium cursor-pointer ${
                     isLightOS
                       ? 'bg-neutral-200/80 text-neutral-800 hover:bg-neutral-300'
                       : 'bg-neutral-900 text-neutral-300 hover:bg-neutral-800'
@@ -383,7 +429,7 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
                     type="button"
                     aria-label={item.aria}
                     onClick={item.fn}
-                    className={`h-7 rounded-lg text-[11px] font-medium cursor-pointer ${
+                    className={`${sciBtnHeight} rounded-md text-[9px] sm:text-[10.5px] font-medium cursor-pointer ${
                       isLightOS
                         ? 'bg-neutral-200/70 text-neutral-800 hover:bg-neutral-300'
                         : 'bg-neutral-900 text-neutral-200 hover:bg-neutral-800'
@@ -396,7 +442,9 @@ export const PhoneCalculatorFrame: React.FC<PhoneCalculatorFrameProps> = ({
             )}
 
             {/* 4x5 Main Keypad */}
-            <div className="px-2 sm:px-2.5 pt-1 pb-2 sm:pb-2.5 grid grid-cols-4 gap-1 sm:gap-1.5">
+            <div className={`px-2 sm:px-2.5 pt-0.5 grid grid-cols-4 shrink-0 ${
+              scientificOpen ? 'pb-1 sm:pb-1.5 gap-1' : 'pb-1.5 sm:pb-2.5 gap-1 sm:gap-1.5'
+            }`}>
               <button
                 type="button"
                 aria-label={clearLabel === 'AC' ? 'All Clear' : 'Clear Entry'}
