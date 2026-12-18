@@ -68,10 +68,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start max-h-[82vh] overflow-y-auto">
+        <div className="p-4 sm:p-8 grid grid-cols-1 desk:grid-cols-12 gap-6 sm:gap-8 items-start max-h-[82vh] overflow-y-auto">
           {/* Left: Back Hardware Elevation + Live Calculator */}
           <div
-            className={`lg:col-span-7 bg-[#FAFAFA] rounded-2xl border border-neutral-200/80 p-4 sm:p-6 flex items-center justify-center gap-5 sm:gap-6 overflow-hidden ${
+            className={`desk:col-span-7 bg-[#FAFAFA] rounded-2xl border border-neutral-200/80 p-4 sm:p-6 flex items-center justify-center gap-5 sm:gap-6 overflow-hidden ${
               device.category === 'laptop' || device.category === 'tablet'
                 ? 'flex-col'
                 : 'flex-col sm:flex-row'
@@ -120,7 +120,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           </div>
 
           {/* Right: Project Overview & Hardware Specs */}
-          <div className="lg:col-span-5 flex flex-col justify-between h-full">
+          <div className="desk:col-span-5 flex flex-col justify-between h-full">
             <div>
               <p className="text-xs font-medium text-amber-600 mb-1.5">
                 {device.brand} · {device.categoryLabel}

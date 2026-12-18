@@ -54,14 +54,14 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
   return (
     <section
       id="featured-stage"
-      className="bg-white pt-6 pb-10 sm:pt-3 sm:pb-8 lg:pt-4 lg:pb-10 border-b border-neutral-100 overflow-x-hidden"
+      className="bg-white pt-6 pb-10 sm:pt-3 sm:pb-8 desk:pt-4 desk:pb-10 tall-desk:min-h-[calc(100svh-56px)] tall-desk:flex tall-desk:flex-col tall-desk:pt-8 tall-desk:pb-8 border-b border-neutral-100 overflow-x-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-6">
+      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-14 xl:px-6 tall-desk:flex-1 tall-desk:flex tall-desk:flex-col tall-desk:justify-between">
         {/* Two-column editorial split matching reference layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-5 lg:gap-6 items-center">
+        <div className="grid grid-cols-1 desk:grid-cols-12 gap-9 sm:gap-5 desk:gap-6 items-center tall-desk:my-auto">
           {/* Left Column: Typography, CTAs & 3-Column Feature Strip */}
-          <div className="lg:col-span-5 flex flex-col justify-center sm:items-center sm:text-center lg:items-start lg:text-left">
-            <div className="flex items-center sm:justify-center lg:justify-start gap-2 text-xs text-neutral-500 mb-3 sm:mb-2.5">
+          <div className="desk:col-span-5 flex flex-col justify-center sm:items-center sm:text-center desk:items-start desk:text-left">
+            <div className="flex items-center sm:justify-center desk:justify-start gap-2 text-xs text-neutral-500 mb-3 sm:mb-2.5">
               <span>{selectedDevice.brand}</span>
               <span aria-hidden="true">·</span>
               <span>{selectedDevice.colorFinish}</span>
@@ -74,12 +74,12 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
               <span className="block text-amber-500">Calculator</span>
             </h1>
 
-            <p className="mt-4 sm:mt-3.5 text-[15px] sm:text-base text-neutral-600 leading-relaxed max-w-md sm:mx-auto lg:mx-0">
+            <p className="mt-4 sm:mt-3.5 text-[15px] sm:text-base text-neutral-600 leading-relaxed max-w-md sm:mx-auto desk:mx-0">
               {selectedDevice.tagline}
             </p>
 
             {/* Primary & Secondary Action Buttons */}
-            <div className="mt-6 sm:mt-5 flex flex-wrap items-center sm:justify-center lg:justify-start gap-3 sm:gap-3.5">
+            <div className="mt-6 sm:mt-5 flex flex-wrap items-center sm:justify-center desk:justify-start gap-3 sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => onOpenProjectModal(selectedDevice)}
@@ -100,7 +100,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
             </div>
 
             {/* 3-Column Feature Strip matching reference */}
-            <div className="mt-7 pt-5 border-t border-neutral-200/80 grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-md sm:mx-auto lg:mx-0">
+            <div className="mt-7 pt-5 border-t border-neutral-200/80 grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-md sm:mx-auto desk:mx-0">
               <div className="flex flex-col items-center text-center gap-2 px-1 sm:px-0">
                 <Smartphone className="w-4 h-4 text-neutral-700" strokeWidth={1.75} />
                 <span className="text-[11px] sm:text-xs font-medium text-neutral-600 leading-snug">
@@ -123,16 +123,16 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
           </div>
 
           {/* Right Column: Back Picture + Live Interactive Front Calculator */}
-          <div className="lg:col-span-7 flex flex-col items-center">
+          <div className="desk:col-span-7 flex flex-col items-center">
             <div className="w-full min-h-[250px] sm:min-h-[440px] py-2 sm:py-0 flex items-center justify-center relative">
               {viewMode === 'dual' && (
                 <div
                   data-testid="hero-dual-stage"
                   className={`relative flex items-center justify-center w-full ${
                     isLaptop
-                      ? 'flex-row sm:flex-col lg:items-end pt-2 sm:pt-3'
+                      ? 'flex-row sm:flex-col desk:items-end pt-2 sm:pt-3'
                       : isTablet
-                        ? 'flex-row items-center justify-center pt-1 sm:pt-0 lg:scale-[0.88] xl:scale-100 lg:origin-right'
+                        ? 'flex-row items-center justify-center pt-1 sm:pt-0 desk:scale-[0.88] xl:scale-100 desk:origin-right'
                         : ''
                   }`}
                 >
@@ -140,7 +140,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                   <div
                     className={
                       isLaptop
-                        ? 'relative -mr-14 sm:mr-0 w-[126px] sm:w-[270px] self-center lg:self-start sm:-mb-14 lg:ml-4 z-0 transition-transform duration-300'
+                        ? 'relative -mr-14 sm:mr-0 w-[126px] sm:w-[270px] self-center desk:self-start sm:-mb-14 desk:ml-4 z-0 transition-transform duration-300'
                         : isTablet
                           ? 'relative -mr-14 sm:-mr-14 z-0 w-[132px] sm:w-[235px] flex items-center justify-center transition-transform duration-300'
                           : 'relative -mr-10 sm:-mr-12 z-0 w-[168px] sm:w-[242px] flex items-center justify-center overflow-visible transition-transform duration-300'
@@ -164,7 +164,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
                   </div>
 
                   {/* Interactive Front Device Calculator */}
-                  <div className={`relative z-10 shrink-0 ${isLaptop ? 'sm:w-full flex justify-center lg:justify-end' : ''}`}>
+                  <div className={`relative z-10 shrink-0 ${isLaptop ? 'sm:w-full flex justify-center desk:justify-end' : ''}`}>
                     <DeviceCalculatorFrame
                       device={selectedDevice}
                       enableKeyboard={true}
@@ -199,11 +199,11 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
             </div>
 
             {/* Clean Stage View Mode Toggle */}
-            <div className="mt-5 sm:mt-3.5 flex items-center gap-1 p-1 bg-neutral-100 rounded-lg border border-neutral-200/60 max-w-full">
+            <div className="mt-5 sm:mt-3.5 inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-0.5 sm:gap-1 p-1 bg-neutral-100 rounded-lg border border-neutral-200/60 max-w-full">
               <button
                 type="button"
                 onClick={() => setViewMode('dual')}
-                className={`px-3 sm:px-3.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2 sm:px-3.5 py-2 sm:py-1.5 text-[10px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   viewMode === 'dual'
                     ? 'bg-white text-neutral-900 shadow-xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -214,7 +214,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('front')}
-                className={`px-3 sm:px-3.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2 sm:px-3.5 py-2 sm:py-1.5 text-[10px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   viewMode === 'front'
                     ? 'bg-white text-neutral-900 shadow-xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -225,7 +225,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('back')}
-                className={`px-3 sm:px-3.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2 sm:px-3.5 py-2 sm:py-1.5 text-[10px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   viewMode === 'back'
                     ? 'bg-white text-neutral-900 shadow-xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -238,8 +238,8 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
         </div>
 
         {/* Device Selector Bar placed cleanly below the stage & view-mode buttons */}
-        <div className="mt-6 pt-5 sm:mt-5 sm:pt-4 border-t border-neutral-100 flex flex-col lg:flex-row sm:flex-wrap items-center justify-center lg:justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+        <div className="mt-6 pt-5 sm:mt-5 sm:pt-4 border-t border-neutral-100 flex flex-col desk:flex-row sm:flex-wrap items-center justify-center desk:justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-center desk:justify-start gap-2">
             {devices.map((device) => {
               const active = device.id === selectedDevice.id;
               return (

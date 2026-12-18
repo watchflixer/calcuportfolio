@@ -15,7 +15,7 @@ export const BackGallerySection: React.FC<BackGallerySectionProps> = ({
   return (
     <section id="hardware-archive" className="bg-white py-14 sm:py-20 border-b border-neutral-200/70">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-6">
-        <div className="max-w-2xl mb-9 sm:mb-12 sm:mx-auto sm:text-center lg:mx-0 lg:text-left">
+        <div className="max-w-2xl mb-9 sm:mb-12 sm:mx-auto sm:text-center desk:mx-0 desk:text-left">
           <p className="text-xs font-medium text-amber-600 mb-2">
             Rear Hardware Archive
           </p>
@@ -27,7 +27,7 @@ export const BackGallerySection: React.FC<BackGallerySectionProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-3 gap-6 sm:gap-8">
           {devices.map((device) => (
             <div
               key={device.id}

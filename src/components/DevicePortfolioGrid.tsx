@@ -29,7 +29,7 @@ export const DevicePortfolioGrid: React.FC<DevicePortfolioGridProps> = ({
   return (
     <section id="devices-gallery" className="bg-[#FAFAFA] py-14 sm:py-20 border-b border-neutral-200/70">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-12 sm:text-center lg:text-left">
+        <div className="flex flex-col desk:flex-row desk:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-12 sm:text-center desk:text-left">
           <div>
             <p className="text-xs font-medium text-amber-600 mb-2">
               Portfolio Collection
@@ -37,13 +37,13 @@ export const DevicePortfolioGrid: React.FC<DevicePortfolioGridProps> = ({
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
               Calculators Across Devices
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-neutral-600 max-w-xl sm:mx-auto lg:mx-0">
+            <p className="mt-2.5 text-sm sm:text-base text-neutral-600 max-w-xl sm:mx-auto desk:mx-0">
               Select any hardware model to load its native-inspired interactive calculator and inspect its rear industrial design.
             </p>
           </div>
 
           {/* Interactive Category Filter */}
-          <div className="flex items-center gap-1 p-1 bg-neutral-200/70 rounded-lg self-start sm:self-center lg:self-auto max-w-full overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-neutral-200/70 rounded-lg self-start sm:self-center desk:self-auto max-w-full overflow-x-auto">
             <button
               type="button"
               onClick={() => setFilter('all')}
@@ -81,7 +81,7 @@ export const DevicePortfolioGrid: React.FC<DevicePortfolioGridProps> = ({
         </div>
 
         {/* 3-Column Portfolio Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 desk:grid-cols-3 gap-7">
           {filteredDevices.map((device) => {
             const isSelected = device.id === selectedDeviceId;
             return (
@@ -95,7 +95,7 @@ export const DevicePortfolioGrid: React.FC<DevicePortfolioGridProps> = ({
               >
                 {/* Studio Visual Area: Back Photo + Front UI Mini Preview */}
                 <div className="relative h-60 sm:h-64 bg-[#F5F5F7] px-3 sm:px-5 pt-5 sm:pt-6 pb-4 flex items-center justify-center overflow-hidden border-b border-neutral-100">
-                  <div className="flex items-center justify-center gap-3 h-full scale-[0.88] sm:scale-100 lg:scale-[0.86] xl:scale-100 origin-center">
+                  <div className="flex items-center justify-center gap-3 h-full scale-[0.88] sm:scale-100 desk:scale-[0.86] xl:scale-100 origin-center">
                     <DeviceBackVisual
                       device={device}
                       className={

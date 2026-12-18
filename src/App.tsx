@@ -47,8 +47,8 @@ export default function App() {
         {/* Minimal Plain Professional About & Architecture Section */}
         <section id="about-portfolio" className="bg-[#FAFAFA] py-14 sm:py-20">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-              <div className="lg:col-span-5 sm:text-center lg:text-left">
+            <div className="grid grid-cols-1 desk:grid-cols-12 gap-8 sm:gap-10 items-start">
+              <div className="desk:col-span-5 sm:text-center desk:text-left">
                 <p className="text-xs font-medium text-amber-600 mb-2">
                   Design Philosophy
                 </p>
@@ -57,7 +57,7 @@ export default function App() {
                 </h2>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="desk:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="bg-white border border-neutral-200/80 rounded-xl p-5">
                   <h3 className="font-display text-sm font-bold text-neutral-900">
                     Deterministic Math
